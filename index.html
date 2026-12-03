@@ -1,0 +1,638 @@
+gitt add .
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Gift for Shrijan ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap');
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#ffeaf1;
+  color:#70445b;
+  font-family:Nunito,sans-serif;
+  background-image:radial-gradient(#f4b8cc 1px,transparent 1px);
+  background-size:20px 20px;
+}
+
+.container {
+  max-width:700px;
+  width:92%;
+  margin:auto;
+  padding:25px 0;
+}
+
+.pixel {
+  font-family:'Press Start 2P',monospace;
+  line-height:1.8;
+}
+
+.header {
+  text-align:center;
+  font-size:9px;
+  color:#a94f76;
+  margin:15px;
+}
+
+.progress {
+  height:9px;
+  background:#f8cfdd;
+  border:2px solid #d98eaa;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px auto;
+  max-width:400px;
+}
+
+#progress {
+  height:100%;
+  width:16%;
+  background:#d96e99;
+  transition:.4s;
+}
+
+.page { display:none; }
+.page.active { display:block; animation:appear .4s; }
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.panel {
+  background:#fff9f1;
+  border:3px solid #e8a2bb;
+  border-radius:13px;
+  padding:25px;
+  text-align:center;
+  box-shadow:6px 6px #e5b0c4;
+}
+
+h1 {
+  color:#a94f76;
+  font-size:clamp(17px,4vw,24px);
+}
+
+h2 {
+  color:#a94f76;
+  font-size:11px;
+  line-height:1.8;
+}
+
+p { line-height:1.8; }
+
+.note {
+  background:#fff0f5;
+  border:2px dashed #e9a6bd;
+  padding:17px;
+  border-radius:9px;
+  line-height:1.9;
+  margin:18px 0;
+}
+
+button {
+  border:2px solid #b96889;
+  background:#ffd5e3;
+  color:#70445b;
+  border-radius:8px;
+  padding:12px 16px;
+  cursor:pointer;
+  font:700 14px Nunito;
+  box-shadow:3px 3px #df9ab3;
+}
+
+button:hover {
+  background:#ffc4d8;
+  transform:translateY(-2px);
+}
+
+.options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:18px 0;
+}
+
+.choice.selected {
+  background:#f5a9c3;
+  outline:3px solid #d16d94;
+}
+
+.actions {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:23px;
+}
+
+.back { background:#fff8ef; }
+
+.field {
+  width:min(100%,300px);
+  padding:12px;
+  border:2px solid #e8a2bb;
+  border-radius:8px;
+  font:700 15px Nunito;
+  background:#fff0f5;
+  color:#70445b;
+}
+
+.preview {
+  background:#fff0f5;
+  border:2px dashed #e9a6bd;
+  border-radius:10px;
+  padding:12px;
+  margin:18px auto;
+  max-width:360px;
+}
+
+#sweater {
+  width:100%;
+  max-width:300px;
+  image-rendering:pixelated;
+}
+
+.small {
+  font-size:12px;
+  color:#9d6a80;
+}
+
+.letter {
+  text-align:left;
+  white-space:pre-line;
+  line-height:1.9;
+}
+
+@media(max-width:480px) {
+  .options {grid-template-columns:1fr}
+  .panel {padding:20px 14px}
+  .pixel {font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<div class="header pixel">
+♡ A LITTLE GIFT QUEST FOR MY SHRIJAN ♡
+</div>
+
+<div class="progress">
+<div id="progress"></div>
+</div>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page active" id="page1">
+<div class="panel">
+
+<div class="pixel small">SPECIAL DELIVERY</div>
+
+<div style="font-size:55px">💌</div>
+
+<h1 class="pixel">Hello, Baby!</h1>
+
+<p>I have a tiny surprise for you!</p>
+
+<div class="note">
+Welcome to your own little sweater workshop. ♡
+
+<br><br>
+
+So My Cutie Potato answer a few cute questions,
+choose your sweater details,
+and watch me create something
+specially for you.
+</div>
+
+<p class="small">
+No wrong answers okie sunku LOVEYA...
+</p>
+
+<div class="actions">
+<button onclick="go(2)">Let's begin →</button>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 2: QUESTIONS -->
+
+<section class="page" id="page2">
+<div class="panel">
+
+<h2 class="pixel">01 · A LITTLE ABOUT YOU</h2>
+
+<p>Pick your current mood:</p>
+
+<div class="options" data-group="mood">
+<button class="choice" data-value="Sleepy potato">😴 Sleepy potato</button>
+<button class="choice" data-value="Sweetheart">🥰 Sweetheart</button>
+<button class="choice" data-value="Cool guy">😎 Cool guy</button>
+<button class="choice" data-value="Needs a huggie">🧸 Needs a huggie</button>
+</div>
+
+<p>Your perfect cozy day?</p>
+
+<div class="options" data-group="day">
+<button class="choice" data-value="Rain and blankets">🌧️ Rain + blankets</button>
+<button class="choice" data-value="Movie and snacks">🍿 Movie + snacks</button>
+<button class="choice" data-value="Adventure">🌲 Adventure</button>
+<button class="choice" data-value="Doing nothing">🛌 Doing nothing</button>
+</div>
+
+<div class="actions">
+<button class="back" onclick="go(1)">← Back</button>
+<button onclick="go(3)">Next →</button>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 3: SWEATER STYLE -->
+
+<section class="page" id="page3">
+<div class="panel">
+
+<h2 class="pixel">02 · SWEATER STYLE</h2>
+
+<p>Choose your sweater style:</p>
+
+<div class="options" data-group="style">
+<button class="choice" data-value="Classic crewneck">🧶 Classic crewneck</button>
+<button class="choice" data-value="Oversized sweater">🧸 Oversized</button>
+<button class="choice" data-value="Cardigan">🌷 Cardigan</button>
+<button class="choice" data-value="Christmas jumper">🎄 Festive jumper</button>
+</div>
+
+<p>Choose your sweater colour:</p>
+
+<div class="options" data-group="color">
+<button class="choice" data-value="#f3a0bd">🩷 Strawberry pink</button>
+<button class="choice" data-value="#9db9ed">💙 Cloud blue</button>
+<button class="choice" data-value="#a8cda9">💚 Matcha green</button>
+<button class="choice" data-value="#e8c68e">🤎 Beige</button>
+<button class="choice" data-value="#d96d78">❤️ Cherry red</button>
+<button class="choice" data-value="#000000">⚫ Black</button>
+</div>
+
+<div class="actions">
+<button class="back" onclick="go(2)">← Back</button>
+<button onclick="go(4)">Next →</button>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 4: CUSTOMIZATION -->
+
+<section class="page" id="page4">
+<div class="panel">
+
+<h2 class="pixel">03 · LITTLE DETAILS</h2>
+
+<p>Choose your sweater pattern:</p>
+
+<div class="options" data-group="pattern">
+<button class="choice" data-value="Hearts">💗 Hearts</button>
+<button class="choice" data-value="Stars">✨ Stars</button>
+<button class="choice" data-value="Snowflakes">❄️ Snowflakes</button>
+<button class="choice" data-value="Plain">🤍 Plain</button>
+</div>
+
+<p>Choose a decoration:</p>
+
+<div class="options" data-group="badge">
+<button class="choice" data-value="♥">♥ Heart</button>
+<button class="choice" data-value="★">★ Star</button>
+<button class="choice" data-value="☁">☁ Cloud</button>
+<button class="choice" data-value="✿">✿ Flower</button>
+</div>
+
+<p>What name should be on your sweater?</p>
+
+<input
+class="field"
+id="labelName"
+maxlength="12"
+value="Shrijan"
+placeholder="Your name"
+>
+
+<div class="actions">
+<button class="back" onclick="go(3)">← Back</button>
+<button onclick="go(5)">Make my sweater →</button>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 5: PROCESSING -->
+
+<section class="page" id="page5">
+<div class="panel">
+
+<h2 class="pixel">A LITTLE MAGIC</h2>
+
+<div style="font-size:55px">🧶</div>
+
+<h1 class="pixel">Knitting your sweater...</h1>
+
+<p id="status">Choosing the softest pixels...</p>
+
+<div class="progress">
+<div id="making" style="height:100%;width:0;background:#d96e99"></div>
+</div>
+
+</div>
+</section>
+
+<!-- PAGE 6: FINISHED GIFT -->
+
+<section class="page" id="page6">
+<div class="panel">
+
+<div class="pixel small">SPECIAL DELIVERY COMPLETE</div>
+
+<h1 class="pixel">Made just for you my Love!</h1>
+
+<p>Your personalized sweater is ready, Sanumaya. ♡</p>
+
+<div class="preview">
+
+<svg id="sweater" viewBox="0 0 320 300">
+
+<!-- Sleeves -->
+<path id="sleeveL"
+d="M88 66 L55 78 L35 184 L65 194 L92 120Z"
+fill="#f3a0bd" stroke="#70445b" stroke-width="5"/>
+
+<path id="sleeveR"
+d="M232 66 L265 78 L285 184 L255 194 L228 120Z"
+fill="#f3a0bd" stroke="#70445b" stroke-width="5"/>
+
+<!-- Main body -->
+<path id="body"
+d="M92 55 L120 43 L200 43 L228 55 L238 250 L82 250Z"
+fill="#f3a0bd" stroke="#70445b" stroke-width="5"/>
+
+<!-- Neckline -->
+<path d="M120 43 L135 65 L160 77 L185 65 L200 43"
+fill="#fff0f5" stroke="#70445b" stroke-width="5"/>
+
+<!-- Cuffs -->
+<path id="cuffL"
+d="M35 178 L65 188 L61 207 L30 197Z"
+fill="#fff0f5" stroke="#70445b" stroke-width="4"/>
+
+<path id="cuffR"
+d="M255 188 L285 178 L290 197 L259 207Z"
+fill="#fff0f5" stroke="#70445b" stroke-width="4"/>
+
+<rect id="hem" x="82" y="229" width="156" height="21"
+fill="#fff0f5" stroke="#70445b" stroke-width="5"/>
+
+<!-- Knitted design -->
+<g id="stitches"></g>
+
+<!-- Decoration -->
+<text id="badgeText"
+x="160" y="158"
+text-anchor="middle"
+font-size="38"
+fill="#fff8ef">♥</text>
+
+<!-- Name -->
+<text id="nameText"
+x="160" y="203"
+text-anchor="middle"
+font-size="15"
+font-family="monospace"
+font-weight="bold"
+fill="#70445b">Shrijan</text>
+
+</svg>
+</div>
+
+<p id="finalDetails" class="small"></p>
+
+<button onclick="downloadSweater()">
+Download your sweater ♡
+</button>
+
+<div class="note letter">
+
+Meri mayalu,
+
+I wanted to make something special for you, so I created this little sweater just for you. I hope it keeps you warm and cozy, just like my love for you. Every year you give me a sweater to make me feel special and love so I wanted to do the same for you But in a different way so here is a digital sweater for you. I hope you will like it huhu.
+I love you so much and I am so grateful to have you in my life. You are my sunshine, my moon and my everything in between. I can't wait to see you and give you a real huggie and kissie. See you Baby... Ajhae auta kura baby what is this fashion mathi jacket snga half pant.
+
+With lots of love,
+Tmri Gundi..♡
+
+</div>
+
+<p class="small">
+P.S. The sweater is digital, but the hugs are real. 🧸
+</p>
+
+</div>
+</section>
+
+<div class="header pixel">
+HANDMADE WITH LOVE · ONE SHRIJAN ONLY ♡
+</div>
+
+</main>
+
+<script>
+
+// STORE HIS ANSWERS
+
+const answers = {};
+
+document.querySelectorAll('.options').forEach(group => {
+  group.querySelectorAll('.choice').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      group.querySelectorAll('.choice').forEach(b =>
+        b.classList.remove('selected')
+      );
+
+      btn.classList.add('selected');
+
+      answers[group.dataset.group] = btn.dataset.value;
+
+    });
+
+  });
+});
+
+// CHANGE PAGES
+
+function go(n) {
+
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.remove('active')
+  );
+
+  document.getElementById('page'+n).classList.add('active');
+
+  document.getElementById('progress').style.width =
+    (n/6*100)+'%';
+
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  if(n===5) makeSweater();
+
+}
+
+// MAKE THE SWEATER
+
+function makeSweater() {
+
+  const color = answers.color || '#f3a0bd';
+  const trim = lighter(color);
+
+  ['body','sleeveL','sleeveR'].forEach(id => {
+    document.getElementById(id).setAttribute('fill',color);
+  });
+
+  ['cuffL','cuffR','hem'].forEach(id => {
+    document.getElementById(id).setAttribute('fill',trim);
+  });
+
+  document.getElementById('badgeText').textContent =
+    answers.badge || '♥';
+
+  document.getElementById('nameText').textContent =
+    document.getElementById('labelName').value.trim() || 'Shrijan';
+
+  const group = document.getElementById('stitches');
+  group.innerHTML = '';
+
+  const pattern = answers.pattern || 'Hearts';
+
+  if(pattern !== 'Plain') {
+
+    for(let y=110; y<220; y+=38) {
+
+      for(let x=108; x<218; x+=38) {
+
+        const item = document.createElementNS(
+          'http://www.w3.org/2000/svg','text'
+        );
+
+        item.setAttribute('x',x);
+        item.setAttribute('y',y);
+        item.setAttribute('font-size','13');
+        item.setAttribute('fill',trim);
+
+        item.textContent =
+          pattern==='Stars' ? '✦' :
+          pattern==='Snowflakes' ? '❄' : '♥';
+
+        group.appendChild(item);
+
+      }
+
+    }
+
+  }
+
+  document.getElementById('finalDetails').textContent =
+    'Mood: '+(answers.mood||'Sweetheart')+
+    ' · Cozy day: '+(answers.day||'A cozy day')+
+    ' · Style: '+(answers.style||'Classic sweater');
+
+  // KNITTING ANIMATION
+
+  const messages = [
+    'Choosing the softest pixels...',
+    'Stitching little details...',
+    'Adding a little love...',
+    'Tying it with a bow...',
+    'Your sweater is ready! ♡'
+  ];
+
+  let i=0;
+
+  const bar = document.getElementById('making');
+  const status = document.getElementById('status');
+
+  bar.style.width='0%';
+
+  const timer = setInterval(() => {
+
+    status.textContent = messages[i];
+
+    bar.style.width =
+      ((i+1)/messages.length*100)+'%';
+
+    i++;
+
+    if(i===messages.length) {
+
+      clearInterval(timer);
+
+      setTimeout(() => go(6),650);
+
+    }
+
+  },650);
+
+}
+
+// MAKE A LIGHTER CUFF COLOUR
+
+function lighter(hex) {
+
+  const n=parseInt(hex.slice(1),16);
+
+  const r=Math.min(255,((n>>16)&255)+35);
+  const g=Math.min(255,((n>>8)&255)+35);
+  const b=Math.min(255,(n&255)+35);
+
+  return '#'+[r,g,b].map(v =>
+    v.toString(16).padStart(2,'0')
+  ).join('');
+
+}
+
+// DOWNLOAD HIS SWEATER
+
+function downloadSweater() {
+
+  const svg=document.getElementById('sweater').cloneNode(true);
+
+  svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+
+  const blob=new Blob(
+    [new XMLSerializer().serializeToString(svg)],
+    {type:'image/svg+xml'}
+  );
+
+  const url=URL.createObjectURL(blob);
+
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='Shrijan-custom-sweater.svg';
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+</script>
+
+</body>
+</html>
